@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 7</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<<header class="bg-teal-700/90 text-white py-10 shadow-lg rounded-b-xl text-center">
+  <h1 class="text-5xl font-extrabold tracking-wide">
+    Week 7
+  </h1>
+
+  <p class="mt-2 text-lg font-semibold opacity-90">
+    Jolien Wouters 1GDM2
+  </p>
+</header>
+
+<nav class="flex justify-center gap-6 my-8 flex-wrap">
+  <a href="week6.html">
+    <button class="bg-teal-400 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Terug
+    </button>
+  </a>
+
+  <a href="index.html">
+    <button class="bg-gradient-to-r from-teal-500 to-teal-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-2xl">
+      Startpagina
+    </button>
+  </a>
+
+  <a href="week8.html">
+    <button class="bg-teal-400 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Week 8
+    </button>
+  </a>
+</nav>
+
+
+ 
+  <main class="p-6 flex flex-col gap-8 max-w-4xl mx-auto">
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-teal-300">
+      <h2 class="text-2xl font-bold text-gray-800">Wat heb ik gedaan?</h2>
+      <p class="text-gray-700">In deze week heb ik mijn treinschermen in Figma afgerond en ben ik begonnen met het maken van inlogschermen in Figma. Ook ben ik al gestart met het maken van een HTML-bestand met vier inlogpagina’s. Daarnaast hebben we les gekregen met tips over hoe je een goede website kunt maken.</p>
+      <div class="flex gap-4">
+    
+    </section>
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-teal-300">
+      <h2 class="text-2xl font-bold text-gray-800"></h2>
+      <p class="text-gray-700"></p>
+      <img src="public/images/Schermafbeelding 2025-12-01 095530.png" class="rounded-md w-60 h-60 shadow-md ">
+    <img src="public/images/Schermafbeelding 2025-12-01 095542.png" class="rounded-md w-70 shadow-md">
+  </div>
+    </section>
+
+  
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-teal-200">
+      <h2 class="text-2xl font-bold text-gray-800">Node.js</h2>
+      <p class="text-gray-700">We moesten toen het programma Node.js installeren, wat op een pc soms lastig kan zijn. Ik moest daardoor langer blijven om het te installeren, maar het is uiteindelijk wel gelukt.</p>
+      
+    </section>
+
+    
+
+  
+
+    
+  </main>
+
+  
+  
+
+  <script>
+   
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+
+</body>
+<footer class=" text-center "">
+  <p class="text-sm">
+    Bekijk de code op: 
+    <a href="https://github.com/jolienwouters/jolienwouters_tailwind_documentatie" 
+       class="underline hover:text-pink-900" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       GitHub
+    </a>
+  </p>
+</footer>
+</html>
+
+                    
+                     
+                    
+        
+
+                    
+                    
+                </div>
+            </div>
+        </page>
+    </div>
+</body>
+</html>

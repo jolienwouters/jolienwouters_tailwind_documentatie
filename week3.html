@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <header class="bg-green-500/90 text-white py-10 shadow-lg rounded-b-xl text-center">
+  <h1 class="text-5xl font-extrabold tracking-wide">
+    Week 3
+  </h1>
+
+  <p class="mt-2 text-lg font-semibold opacity-90">
+    Jolien Wouters 1GDM2
+  </p>
+</header>
+
+<nav class="flex justify-center gap-6 my-8 flex-wrap">
+  <a href="week2.html">
+    <button class="bg-green-200 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Terug
+    </button>
+  </a>
+
+  <a href="index.html">
+    <button class="bg-gradient-to-r from-green-500 to-green-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-2xl">
+      Startpagina
+    </button>
+  </a>
+
+  <a href="week4.html">
+    <button class="bg-green-200 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Week 4
+    </button>
+  </a>
+</nav>
+
+
+
+  
+  <main class="p-6 flex flex-col gap-8 max-w-4xl mx-auto">
+
+   
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-green-300">
+      <h2 class="text-2xl font-bold text-gray-800">Wat heb ik veranderd</h2>
+      <p class="text-gray-700">Ik heb het ontwerp verder uitgewerkt en nog steeds de blauwe en witte kleuren gebruikt. Het perronscherm moest ik helemaal aanpassen omdat ik op een ander formaat moest werken, dus dat heb ik volledig veranderd. Daarnaast heb ik de wagonindeling overzichtelijker en duidelijker gemaakt door een trein toe te voegen en met iconen te werken. Ook hier heb ik gewerkt met donkerblauw en wit. </p>
+      <img src="public/images/Schermafbeelding 2026-01-02 202155.png" class="rounded-md w-60 shadow-md">
+    </section>
+
+   
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-green-200">
+      <h2 class="text-2xl font-bold text-gray-800">Waarom ik hiervoor heb gekozen?</h2>
+      <p class="text-gray-700">Door de evaluatie van de leerkracht heb ik bij mijn perronscherm de witte ruimte verkleind. Daarnaast had iemand in zijn voorbeeld het weer op het scherm weergegeven, dus dat heb ik ook toegepast.</p>
+     
+    </section>
+
+   
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-green-300">
+      <h2 class="text-2xl font-bold text-gray-800">Welke UX/UI-vragen mijn beslissingen leidden?</h2>
+      <p class="text-gray-700"> Ik heb ervoor gezorgd dat de symbolen groot en duidelijk zijn, omdat dat belangrijk is, en dat de bestemmingen in meerdere talen worden weergegeven. </p>
+      
+    </section>
+
+   
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-green-200">
+      <h2 class="text-2xl font-bold text-gray-800">Welke trade-offs moest ik maken?</h2>
+      <p class="text-gray-700">Ik heb ervoor gezorgd dat de symbolen groot en duidelijk zijn, omdat dat belangrijk is, en dat de bestemmingen in meerdere talen worden weergegeven.</p>
+      
+    </section>
+
+    
+
+  </main>
+
+  
+  
+  <script>
+    
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+
+</body>
+<footer class=" text-center "">
+  <p class="text-sm">
+    Bekijk de code op: 
+    <a href="https://github.com/jolienwouters/jolienwouters_tailwind_documentatie" 
+       class="underline hover:text-pink-900" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       GitHub
+    </a>
+  </p>
+</footer>
+</html>

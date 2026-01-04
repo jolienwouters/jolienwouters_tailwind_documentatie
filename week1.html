@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+<header class="bg-pink-500 text-white py-10 shadow-lg rounded-b-xl text-center">
+  <h1 class="text-5xl font-extrabold tracking-wide">
+    Week 1
+  </h1>
+
+  <p class="mt-2 text-lg font-semibold opacity-90">
+    Jolien Wouters 1GDM2
+  </p>
+</header>
+
+<nav class="flex justify-center gap-6 my-8 flex-wrap items-center">
+  <a href="index.html">
+    <button class="bg-gradient-to-r from-pink-500 to-pink-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-2xl">
+      Startpagina
+    </button>
+  </a>
+
+  <a href="week2.html">
+    <button class="bg-pink-200 text-black-800 font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Week 2
+    </button>
+  </a>
+
+  <!-- hier mogen gerust nog meer knoppen komen -->
+</nav>
+
+
+  
+  
+
+
+  
+  
+
+  
+  <main class="p-6 flex flex-col gap-8 max-w-4xl mx-auto">
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-pink-300">
+      <h2 class="text-2xl font-bold text-gray-800">Welke veranderingen ik heb gemaakt?</h2>
+      <p class="text-gray-700">Tijdens het schetsen heb ik bewust gekozen voor iconen in plaats van tekst, omdat dit zorgt voor meer overzicht en duidelijkheid.  </p>
+      
+    </section>
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-pink-200">
+      <h2 class="text-2xl font-bold text-gray-800">Waarom ik hiervoor heb gekozen?</h2>
+      <p class="text-gray-700">Ik heb gekozen voor veel iconen omdat dit voor iedereen overzichtelijker is en omdat ik zo te veel tekst kan vermijden. Zoals te zien is op de foto, heb ik bijvoorbeeld een klokicoon gebruikt. Dit heb ik als inspiratie genomen voor mijn ontwerp. </p>
+      <img src="public/images/Schermafbeelding 2025-11-28 193155.png" alt="" class="rounded-md w-60 shadow-md">
+    </section>
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-pink-300">
+      <h2 class="text-2xl font-bold text-gray-800">Welke UX/UI-vragen mijn beslissingen leidden:</h2>
+      <p class="text-gray-700">Waar ik veel over nadenk, is of dit ontwerp duidelijk en overzichtelijk is voor alle drie de talen, en of je snel en efficiënt de informatie kan vinden die je nodig hebt. </p>
+      <img src="public/images/voorbeeldfoto3.jpg" alt="" class="rounded-md w-full shadow-md">
+    </section>
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-pink-200">
+      <h2 class="text-2xl font-bold text-gray-800">Welke trade-offs moest ik maken? </h2>
+      <p class="text-gray-700">Ik heb bijvoorbeeld gekozen voor het gebruik van iconen in plaats van alles telkens in drie talen te zetten. Zo zorg ik ervoor dat er niet te veel plaats wordt ingenomen, wat ik bewust probeer te vermijden. Daarnaast heb ik op het wegwijsscherm een overzicht van de trein toegevoegd, zodat zichtbaar is waar de eerste en tweede klas zich bevinden. Dit is handig voor de passagiers en er is voldoende ruimte op het bord om dit te tonen. </p>
+      <img src="public/images/voorbeeldfoto4.jpg" alt="" class="rounded-md w-full shadow-md">
+    </section>
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-pink-200">
+      <h2 class="text-2xl font-bold text-gray-800">Resultaten van snelle usability checks: </h2>
+      <p class="text-gray-700">Ik heb een test gedaan door mijn papa te laten zoeken naar zijn trein. Hij vond zijn trein snel en vond het ontwerp goed leesbaar en overzichtelijk.</p>
+      <img src="public/images/voorbeeldfoto4.jpg" alt="" class="rounded-md w-full shadow-md">
+    </section>
+
+  </main>
+
+  
+  
+
+  
+
+  <script>
+    
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+  
+
+</body>
+<footer class=" text-center ">
+  <p class="text-sm">
+    Bekijk de code op: 
+    <a href="https://github.com/jolienwouters/jolienwouters_tailwind_documentatie" 
+       class="underline hover:text-pink-900" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       GitHub
+    </a>
+  </p>
+</footer>
+
+</html>
+
+

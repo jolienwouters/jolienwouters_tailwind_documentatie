@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+<header class="bg-yellow-600/90 text-white py-10 shadow-lg rounded-b-xl text-center">
+  <h1 class="text-5xl font-extrabold tracking-wide">
+    Week 4
+  </h1>
+
+  <p class="mt-2 text-lg font-semibold opacity-90">
+    Jolien Wouters 1GDM2
+  </p>
+</header>
+
+<nav class="flex justify-center gap-6 my-8 flex-wrap">
+  <a href="week3.html">
+    <button class="bg-yellow-200 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Terug
+    </button>
+  </a>
+
+  <a href="index.html">
+    <button class="bg-gradient-to-r from-yellow-500 to-yellow-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-2xl">
+      Startpagina
+    </button>
+  </a>
+
+  <a href="week5.html">
+    <button class="bg-yellow-200 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Week 5
+    </button>
+  </a>
+</nav>
+
+
+  
+  <main class="p-6 flex flex-col gap-8 max-w-4xl mx-auto">
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-yellow-300">
+      <h2 class="text-2xl font-bold text-gray-800">Wat heb ik veranderd?</h2>
+      <p class="text-gray-700">We moesten nu onze mid-fi opnieuw maken met alle feedback die we hebben gekregen. De leerkracht gaf aan dat ik bij mijn wagonindeling de reistroompijl en de trein van plaats moest wisselen, dus dat heb ik aangepast. Daarnaast heb ik bij mijn hoofdscherm de kleuren aangepast, omdat dit overzichtelijker en beter oogde. Dit heb ik ook doorgevoerd bij mijn perronbord.</p>
+      
+    </section>
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-yellow-200">
+      <h2 class="text-2xl font-bold text-gray-800">Waarom ik hiervoor heb gekozen?</h2>
+      <p class="text-gray-700">Door de feedback van de leerkracht heb ik mijn wagonindeling aangepast. Hij gaf ook aan dat we goede kleuren en een passend lettertype moesten kiezen, dus heb ik geprobeerd de best mogelijke kleuren te selecteren. Voor het lettertype heb ik gekozen voor Roboto Condensed, omdat ik dit een duidelijk en goed leesbaar lettertype vind, perfect voor op een treinscherm. </p>
+      <img src="public/images/Schermafbeelding 2026-01-02 203920.png" class="rounded-md w-80 shadow-md">
+    </section>
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-yellow-300">
+      <h2 class="text-2xl font-bold text-gray-800">Welke UX/UI-vragen mijn beslissingen leidden?</h2>
+      <p class="text-gray-700">De vraag “is het leesbaar?” heb ik mezelf vaak gesteld, maar ik denk dat dit lettertype goed werkt. Het is duidelijk en leesbaar, ook vanaf een afstand.</p>
+      
+    </section>
+
+   
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-yellow-200">
+      <h2 class="text-2xl font-bold text-gray-800">Welke trade-offs moest ik maken?</h2>
+      <p class="text-gray-700">In eerste instantie wilde ik mijn kleuren zoveel mogelijk behouden, maar ik heb er ook op gelet dat de vier schermen ongeveer hetzelfde kleurenpalet hebben, zodat ze goed bij elkaar passen. </p>
+      
+    </section>
+
+   
+    
+
+
+  </main>
+
+  
+  
+
+  <script>
+    
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+
+</body>
+<footer class=" text-center "">
+  <p class="text-sm">
+    Bekijk de code op: 
+    <a href="https://github.com/jolienwouters/jolienwouters_tailwind_documentatie" 
+       class="underline hover:text-pink-900" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       GitHub
+    </a>
+  </p>
+</footer>
+</html>

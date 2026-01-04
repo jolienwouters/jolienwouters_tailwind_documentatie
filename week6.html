@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+<header class="bg-red-800/90 text-white py-10 shadow-lg rounded-b-xl text-center">
+  <h1 class="text-5xl font-extrabold tracking-wide">
+    Week 6
+  </h1>
+
+  <p class="mt-2 text-lg font-semibold opacity-90">
+    Jolien Wouters 1GDM2
+  </p>
+</header>
+
+<nav class="flex justify-center gap-6 my-8 flex-wrap">
+  <a href="week5.html">
+    <button class="bg-red-400 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Terug
+    </button>
+  </a>
+
+  <a href="index.html">
+    <button class="bg-gradient-to-r from-red-500 to-red-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 hover:shadow-2xl">
+      Startpagina
+    </button>
+  </a>
+
+  <a href="week7.html">
+    <button class="bg-red-400 text-black font-bold py-3 px-8 rounded-full shadow-md transform transition hover:scale-105 hover:shadow-xl">
+      Week 7
+    </button>
+  </a>
+</nav>
+
+  
+  <main class="p-6 flex flex-col gap-8 max-w-4xl mx-auto">
+
+    
+    <section class="fade-in bg-white rounded-xl shadow-md p-6 flex flex-col gap-4 hover:shadow-xl hover:scale-105 transition transform origin-left border-l-4 border-red-300">
+      <h2 class="text-2xl font-bold text-gray-800">Wat heb ik gedaan?</h2>
+      <p class="text-gray-700">We moesten toen beginnen met het coderen van onze HTML voor alles wat we tot nu toe in de afgelopen zes weken hadden gedaan. In het begin veranderde er niets toen ik codeerde, maar de leerkracht heeft toen uitgelegd hoe ik dit kon oplossen..</p>
+      
+    </section>
+    
+
+  </main>
+
+  
+  
+
+  <script>
+   
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+      appearOnScroll.observe(fader);
+    });
+  </script>
+
+</body>
+<footer class=" text-center "">
+  <p class="text-sm">
+    Bekijk de code op: 
+    <a href="https://github.com/jolienwouters/jolienwouters_tailwind_documentatie" 
+       class="underline hover:text-pink-900" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       GitHub
+    </a>
+  </p>
+</footer>
+</html>
